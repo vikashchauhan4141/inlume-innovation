@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { categories } from '@/data/products';
 
-const categoryDataMap: Record<string, { appBg: string; fixture: string; altApp: string }> = {
+const categoryDataMap: Record<string, { appBg: string; fixture: string; altApp: string; fixtureScale?: number }> = {
   'street-light': {
     fixture: '/images/products/sl-100w.png',
     appBg: '/images/categories/street-light-app.png',
@@ -10,18 +10,25 @@ const categoryDataMap: Record<string, { appBg: string; fixture: string; altApp: 
   },
   'solar-street-light': {
     fixture: '/images/products/category-solar-500lm-transparent.png',
-    appBg: '/images/categories/street-light-app.png',
+    appBg: '/images/categories/solar-street-light-app.png',
     altApp: 'Solar street light illuminating a road at night',
+    fixtureScale: 1.35,
   },
   'emergency-light': {
     fixture: '/images/products/category-emergency-light-transparent.png',
-    appBg: '/images/categories/flood-light-app.png',
+    appBg: '/images/categories/emergency-light-app.png',
     altApp: 'Portable emergency light for outdoor and backup use',
+    fixtureScale: 1.35,
   },
   'dob-flood-light': {
     fixture: '/images/products/dob-200w.png',
     appBg: '/images/categories/flood-light-app.png',
     altApp: 'Building Wall Flood Light Illuminating Ground',
+  },
+  'well-glass-light': {
+    fixture: '/images/products/category-well-glass-transparent.png',
+    appBg: '/images/categories/well-glass-app.png',
+    altApp: 'Industrial well glass lights illuminating a factory walkway',
   },
   'high-way-light': {
     fixture: '/images/products/hibay-light-150w.png',
@@ -76,7 +83,10 @@ export default function CategorySection() {
                   </div>
 
                   {/* Left Foreground: Product Fixture */}
-                  <div className="absolute left-2 sm:left-4 top-2 bottom-2 z-10 w-[48%] flex items-center justify-center p-2">
+                  <div
+                    className="absolute left-2 sm:left-4 top-2 bottom-2 z-10 w-[48%] flex items-center justify-center p-2"
+                    style={{ transform: `scale(${extra.fixtureScale ?? 1})` }}
+                  >
                     <Image
                       src={extra.fixture}
                       alt={cat.name}

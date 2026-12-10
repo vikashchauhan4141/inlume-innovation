@@ -418,6 +418,13 @@ export const categories: Category[] = [
     productCount: 7,
   },
   {
+    id: 'well-glass-light',
+    name: 'Well Glass Lighting',
+    description: 'Rugged industrial well glass lights for factories, corridors and outdoor spaces.',
+    image: '/images/products/wgl-1.png',
+    productCount: 1,
+  },
+  {
     id: 'high-way-light',
     name: 'High Way Lighting',
     description: 'Powerful High Way LED luminaires designed for expressways, main roads, and heavy outdoor spaces.',
