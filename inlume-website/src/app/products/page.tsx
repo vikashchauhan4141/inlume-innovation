@@ -3,6 +3,8 @@ import { Suspense } from 'react';
 import ProductsClient from '@/components/ui/ProductsClient';
 import Link from 'next/link';
 import Image from 'next/image';
+import SolarStreetLightSpecifications from '@/components/sections/SolarStreetLightSpecifications';
+import EmergencyLightsSpecifications from '@/components/sections/EmergencyLightsSpecifications';
 
 export const metadata: Metadata = {
   title: 'Products',
@@ -53,6 +55,9 @@ export default function ProductsPage() {
 
         </div>
       </section>
+
+      <SolarStreetLightSpecifications />
+      <EmergencyLightsSpecifications />
 
       {/* Products Listing */}
       <section className="py-16 bg-slate-100">

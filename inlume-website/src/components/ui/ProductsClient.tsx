@@ -8,11 +8,33 @@ import { ProductCategory } from '@/types';
 
 const categoryFilters: { id: ProductCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All Products' },
+  { id: 'solar-street-light', label: 'Solar Street Lights' },
   { id: 'street-light', label: 'Street Lights' },
-  { id: 'rgb-flood-light', label: 'RGB Flood Lights' },
   { id: 'dob-flood-light', label: 'DOB Flood Lights' },
-  { id: 'well-glass-light', label: 'Well Glass Lights' },
+  { id: 'rgb-flood-light', label: 'RGB Flood Lights' },
   { id: 'high-way-light', label: 'High Way Lights' },
+  { id: 'emergency-light', label: 'Emergency Lights' },
+  { id: 'well-glass-light', label: 'Well Glass Lights' },
+];
+
+const categoryLabels: Record<ProductCategory, string> = {
+  'street-light': 'Street Lights',
+  'solar-street-light': 'Solar Street Lights',
+  'emergency-light': 'Emergency Lights',
+  'rgb-flood-light': 'RGB Flood Lights',
+  'dob-flood-light': 'DOB Flood Lights',
+  'well-glass-light': 'Well Glass Lights',
+  'high-way-light': 'High Way Lights',
+};
+
+const categoryOrder: ProductCategory[] = [
+  'solar-street-light',
+  'street-light',
+  'dob-flood-light',
+  'rgb-flood-light',
+  'high-way-light',
+  'emergency-light',
+  'well-glass-light',
 ];
 
 export default function ProductsClient() {
@@ -27,6 +49,19 @@ export default function ProductsClient() {
         : products.filter((p) => p.category === activeCategory),
     [activeCategory]
   );
+
+  const productGroups = useMemo(() => {
+    if (activeCategory !== 'all') {
+      return [{ category: activeCategory, products: filtered }];
+    }
+
+    return categoryOrder
+      .map((category) => ({
+        category,
+        products: products.filter((product) => product.category === category),
+      }))
+      .filter((group) => group.products.length > 0);
+  }, [activeCategory, filtered]);
 
   return (
     <div>
@@ -61,10 +96,28 @@ export default function ProductsClient() {
         {filtered.length === 1 ? 'product' : 'products'}
       </p>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {filtered.map((product) => (
-          <ProductCard key={product.id} product={product} showDetails />
+      {/* Products grouped by category so related models always stay together */}
+      <div className="space-y-14" aria-label="Product range">
+        {productGroups.map((group) => (
+          <section key={group.category} aria-labelledby={`product-group-${group.category}`}>
+            <div className="mb-6 flex items-center gap-4">
+              <div>
+                <h2 id={`product-group-${group.category}`} className="text-xl font-extrabold text-[#06315B]">
+                  {categoryLabels[group.category]}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-slate-400">
+                  {group.products.length} {group.products.length === 1 ? 'product' : 'products'} in this range
+                </p>
+              </div>
+              <div className="hidden h-px flex-1 bg-slate-200 sm:block" />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {group.products.map((product) => (
+                <ProductCard key={product.id} product={product} showDetails />
+              ))}
+            </div>
+          </section>
         ))}
       </div>
 

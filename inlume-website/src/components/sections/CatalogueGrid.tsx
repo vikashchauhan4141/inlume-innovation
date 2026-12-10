@@ -63,9 +63,9 @@ function PdfPageCanvas({
       renderTaskRef.current = task as unknown as { cancel: () => void };
       (task as unknown as { promise: Promise<void> }).promise
         .then(() => { if (!cancelled) setRendered(true); })
-        .catch(() => {});
+        .catch(() => { });
     });
-    return () => { cancelled = true; try { renderTaskRef.current?.cancel(); } catch {} };
+    return () => { cancelled = true; try { renderTaskRef.current?.cancel(); } catch { } };
   }, [pdfDoc, pageNum, targetWidth]);
 
   return (
@@ -257,7 +257,9 @@ export default function CataloguesPageClient() {
               Catalogues
             </span>
           </h1>
-
+          <p className="text-gray-300 text-xs sm:text-sm max-w-xl">
+            Select a catalogue to browse every page online — no download required.
+          </p>
         </div>
       </section>
 

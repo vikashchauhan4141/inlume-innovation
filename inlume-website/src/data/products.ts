@@ -1,6 +1,136 @@
 import { Product, Category } from '@/types';
 
 export const products: Product[] = [
+  // ─── Solar Street Lights ───
+  {
+    id: 'solar-300lm',
+    name: '300 lm Solar Street Light',
+    category: 'solar-street-light',
+    wattage: 0,
+    voltage: '3.2V DC',
+    lumens: '300 lm',
+    colorTemp: '6500K',
+    body: 'ABS / tempered glass',
+    ipRating: 'IP65 (panel side)',
+    warranty: '2 Years',
+    features: ['1-panel mono silicon solar system', '5,000 mAh protected LiFePO4 battery', 'Radar motion sensor with remote', '5–10 hour charging time'],
+    image: '/images/products/solar-300lm.jpeg',
+    badge: '1 Panel',
+    panelCount: 1,
+    batteryCapacity: '5,000 mAh',
+    ledSource: '5730 – 48 pcs × 1',
+    lampDimensions: 'L390 × W194 × H53 mm',
+    panelSize: 'L300 × W186 mm',
+    mountingHole: 'Ø42–50 / 54 deep',
+    netWeight: '1,030 g',
+  },
+  {
+    id: 'solar-500lm',
+    name: '500 lm Solar Street Light',
+    category: 'solar-street-light',
+    wattage: 0,
+    voltage: '3.2V DC',
+    lumens: '500 lm',
+    colorTemp: '6500K',
+    body: 'ABS / tempered glass',
+    ipRating: 'IP65 (panel side)',
+    warranty: '2 Years',
+    features: ['2-panel mono silicon solar system', '8,000 mAh protected LiFePO4 battery', 'Radar motion sensor with remote', '5–10 hour charging time'],
+    image: '/images/products/solar-500lm.jpeg',
+    badge: '2 Panels',
+    panelCount: 2,
+    batteryCapacity: '8,000 mAh',
+    ledSource: '5730 – 48 pcs × 2',
+    lampDimensions: 'L484 × W219 × H53 mm',
+    panelSize: 'L398 × W212 mm',
+    mountingHole: 'Ø42–50 / 54 deep',
+    netWeight: '1,430 g',
+  },
+  {
+    id: 'solar-650lm',
+    name: '650 lm Solar Street Light',
+    category: 'solar-street-light',
+    wattage: 0,
+    voltage: '3.2V DC',
+    lumens: '650 lm',
+    colorTemp: '6500K',
+    body: 'ABS / tempered glass',
+    ipRating: 'IP65 (panel side)',
+    warranty: '2 Years',
+    features: ['3-panel mono silicon solar system', '12,000 mAh protected LiFePO4 battery', 'Radar motion sensor with remote', '5–10 hour charging time'],
+    image: '/images/products/solar-650lm.jpeg',
+    badge: '3 Panels',
+    panelCount: 3,
+    batteryCapacity: '12,000 mAh',
+    ledSource: '5730 – 48 pcs × 3',
+    lampDimensions: 'L622 × W239 × H53 mm',
+    panelSize: 'L508 × W230 mm',
+    mountingHole: 'Ø42–50 / 80 deep',
+    netWeight: '2,100 g',
+  },
+  {
+    id: 'solar-800lm',
+    name: '800 lm Solar Street Light',
+    category: 'solar-street-light',
+    wattage: 0,
+    voltage: '3.2V DC',
+    lumens: '800 lm',
+    colorTemp: '6500K',
+    body: 'ABS / tempered glass',
+    ipRating: 'IP65 (panel side)',
+    warranty: '2 Years',
+    features: ['4-panel mono silicon solar system', '15,000 mAh protected LiFePO4 battery', 'Radar motion sensor with remote', '5–10 hour charging time'],
+    image: '/images/products/solar-800lm.jpeg',
+    badge: '4 Panels',
+    panelCount: 4,
+    batteryCapacity: '15,000 mAh',
+    ledSource: '5730 – 48 pcs × 4',
+    lampDimensions: 'L724 × W239 × H53 mm',
+    panelSize: 'L608 × W230 mm',
+    mountingHole: 'Ø42–50 / 80 deep',
+    netWeight: '2,260 g',
+  },
+
+  // ─── Emergency Lights ───
+  {
+    id: 'solar-handy-light',
+    name: 'Solar Handy Light',
+    category: 'emergency-light',
+    wattage: 1,
+    voltage: '5V',
+    body: 'Portable ABS work light',
+    warranty: '1 Year',
+    features: [
+      '76 LED light sources',
+      '2 strong magnets and 1 hanging hook',
+      '5–8 hour battery life',
+      '1200 / 1500 mAh battery capacity',
+      '5V, 0.3W solar panel',
+      '3-hour USB charging time',
+    ],
+    image: '/images/products/solar-handy-light.png',
+    badge: 'Portable',
+  },
+  {
+    id: 'solar-square-flood-light',
+    name: 'Solar Square Flood Light',
+    category: 'emergency-light',
+    wattage: 2.5,
+    voltage: '5V',
+    body: 'Portable solar flood light',
+    warranty: '1 Year',
+    features: [
+      '80 LED beads with 5 colour options',
+      '5–7 hour battery life',
+      'Red / blue strobe mode',
+      '1000 / 1200 / 1500 mAh battery capacity',
+      '0.3W solar panel',
+      '1.2A power-bank output',
+    ],
+    image: '/images/products/solar-square-flood-light.png',
+    badge: 'Power Bank',
+  },
+
   // ─── AC Street Lights ───
   {
     id: 'sl-24w',
@@ -15,6 +145,7 @@ export const products: Product[] = [
     warranty: '2 Years',
     features: ['Inbuilt 6KV Driver', 'Weather Resistant', 'Long Life Span', 'Energy Efficient'],
     image: '/images/products/sl-24w.png',
+    imageScale: 1.03,
     badge: 'Best Seller',
   },
   {
@@ -30,6 +161,7 @@ export const products: Product[] = [
     warranty: '2 Years',
     features: ['Inbuilt 6KV Driver', 'Weather Resistant', 'Long Life Span', 'Energy Efficient'],
     image: '/images/products/sl-36w.png',
+    imageScale: 1.04,
   },
   {
     id: 'sl-50w',
@@ -44,6 +176,8 @@ export const products: Product[] = [
     warranty: '2 Years',
     features: ['Inbuilt 6KV Driver', 'Weather Resistant', 'Long Life Span', 'Energy Efficient'],
     image: '/images/products/sl-50w.png',
+    imageScale: 1.28,
+    imageOffsetY: 18,
   },
   {
     id: 'sl-100w',
@@ -58,6 +192,7 @@ export const products: Product[] = [
     warranty: '2 Years',
     features: ['Inbuilt 6KV Driver', 'Weather Resistant', 'Long Life Span', 'Energy Efficient'],
     image: '/images/products/sl-100w.png',
+    imageScale: 0.96,
     badge: 'High Power',
   },
 
@@ -114,6 +249,8 @@ export const products: Product[] = [
     warranty: '2 Years',
     features: ['Lance Model DOB', 'Inbuilt 6KV Circuit', 'Industrial Grade', 'High Lumen Output'],
     image: '/images/products/dob-50w.png',
+    imageScale: 1.40,
+    imageOffsetY: -30,
   },
   {
     id: 'dob-100w',
@@ -248,6 +385,9 @@ export const products: Product[] = [
   },
 ];
 
+export const solarProducts = products.filter((product) => product.category === 'solar-street-light');
+export const emergencyProducts = products.filter((product) => product.category === 'emergency-light');
+
 export const categories: Category[] = [
   {
     id: 'street-light',
@@ -255,6 +395,20 @@ export const categories: Category[] = [
     description: 'Reliable LED street lighting solutions for roads, highways, campuses and outdoor areas.',
     image: '/images/products/sl-100w.png',
     productCount: 4,
+  },
+  {
+    id: 'solar-street-light',
+    name: 'Solar Street Lighting',
+    description: 'Self-contained solar street lights with LiFePO4 batteries, radar sensing and multi-panel options.',
+    image: '/images/products/solar-500lm.jpeg',
+    productCount: 4,
+  },
+  {
+    id: 'emergency-light',
+    name: 'Emergency Lighting',
+    description: 'Portable rechargeable and solar lights designed for work, emergency, camping and backup use.',
+    image: '/images/products/solar-handy-light.png',
+    productCount: 2,
   },
   {
     id: 'dob-flood-light',
@@ -273,5 +427,5 @@ export const categories: Category[] = [
 ];
 
 export const featuredProducts = products.filter((p) =>
-  ['sl-24w', 'sl-100w', 'hw-150w', 'rgb-50w', 'wgl-1', 'dob-100w'].includes(p.id)
+  ['solar-500lm', 'sl-24w', 'sl-100w', 'hw-150w', 'rgb-50w', 'dob-100w'].includes(p.id)
 );

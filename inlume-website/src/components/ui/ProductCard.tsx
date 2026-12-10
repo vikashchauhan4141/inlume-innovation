@@ -21,6 +21,8 @@ const categoryLabels: Record<string, string> = {
   'well-glass-light': 'Well Glass Light',
   'high-bay-light': 'High Bay Light',
   'high-way-light': 'High Way Light',
+  'solar-street-light': 'Solar Street Light',
+  'emergency-light': 'Emergency Light',
 };
 
 export default function ProductCard({ product, showDetails = false }: ProductCardProps) {
@@ -56,7 +58,13 @@ export default function ProductCard({ product, showDetails = false }: ProductCar
         </div>
 
         {/* Product Image */}
-        <div className="relative w-full h-44 mt-auto">
+        <div
+          className="relative w-full h-44 mt-auto"
+          style={{
+            transform: `translateY(${product.imageOffsetY ?? 0}px) scale(${product.imageScale ?? 1})`,
+            transformOrigin: 'center center',
+          }}
+        >
           <Image
             src={product.image}
             alt={product.name}
@@ -80,12 +88,24 @@ export default function ProductCard({ product, showDetails = false }: ProductCar
               ⚡ {product.wattage}W
             </span>
           )}
+          {product.lumens && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#06315B]/8 text-[#06315B] text-xs font-semibold rounded-md border border-[#06315B]/10">
+              {product.lumens}
+            </span>
+          )}
+          {product.colorTemp && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#06315B]/8 text-[#06315B] text-xs font-semibold rounded-md border border-[#06315B]/10">
+              {product.colorTemp}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#06315B]/8 text-[#06315B] text-xs font-semibold rounded-md border border-[#06315B]/10">
             🔌 {product.voltage}
           </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-50 text-green-700 text-xs font-semibold rounded-md border border-green-200">
-            🛡️ {product.ipRating}
-          </span>
+          {product.ipRating && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-50 text-green-700 text-xs font-semibold rounded-md border border-green-200">
+              🛡️ {product.ipRating}
+            </span>
+          )}
         </div>
 
         {showDetails && (

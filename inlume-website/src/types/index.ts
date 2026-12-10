@@ -13,6 +13,15 @@ export interface Product {
   features: string[];
   image: string;
   badge?: string;
+  panelCount?: number;
+  batteryCapacity?: string;
+  ledSource?: string;
+  lampDimensions?: string;
+  panelSize?: string;
+  mountingHole?: string;
+  netWeight?: string;
+  imageScale?: number;
+  imageOffsetY?: number;
 }
 
 export type ProductCategory =
@@ -20,7 +29,9 @@ export type ProductCategory =
   | 'rgb-flood-light'
   | 'dob-flood-light'
   | 'well-glass-light'
-  | 'high-way-light';
+  | 'high-way-light'
+  | 'solar-street-light'
+  | 'emergency-light';
 
 export interface Category {
   id: ProductCategory;

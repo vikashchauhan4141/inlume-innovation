@@ -8,6 +8,16 @@ const categoryDataMap: Record<string, { appBg: string; fixture: string; altApp: 
     appBg: '/images/categories/street-light-app.png',
     altApp: 'Street Light Pole Illuminating Asphalt Road',
   },
+  'solar-street-light': {
+    fixture: '/images/products/category-solar-500lm-transparent.png',
+    appBg: '/images/categories/street-light-app.png',
+    altApp: 'Solar street light illuminating a road at night',
+  },
+  'emergency-light': {
+    fixture: '/images/products/category-emergency-light-transparent.png',
+    appBg: '/images/categories/flood-light-app.png',
+    altApp: 'Portable emergency light for outdoor and backup use',
+  },
   'dob-flood-light': {
     fixture: '/images/products/dob-200w.png',
     appBg: '/images/categories/flood-light-app.png',
@@ -36,7 +46,7 @@ export default function CategorySection() {
         </div>
 
         {/* Category Composite Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
           {categories.map((cat) => {
             const extra = categoryDataMap[cat.id] || {
               fixture: cat.image,
